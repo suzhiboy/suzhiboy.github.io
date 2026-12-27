@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 520 158" fill="none" stroke="#205bfa" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#ccddff"/>
+      <stop offset=".26" stop-color="#fafdff"/>
+      <stop offset=".43" stop-color="#fff"/>
+      <stop offset=".77" stop-color="#e3eeff"/>
+      <stop offset=".88" stop-color="#b5ceff"/>
+      <stop offset="1" stop-color="#edf5ff"/>
+    </linearGradient>
+    <linearGradient id="head" x2="0" y2="1">
+      <stop stop-color="#91b7ff"/>
+      <stop offset=".18" stop-color="#d4e6ff"/>
+      <stop offset=".34" stop-color="#edf5ff"/>
+      <stop offset=".63" stop-color="#b9d4ff"/>
+      <stop offset="1" stop-color="#6798ff"/>
+    </linearGradient>
+    <pattern id="engraving" width="3" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 4 3 0" stroke-width=".6"/>
+    </pattern>
+    <g id="tonehole">
+      <ellipse rx="5.2" ry="5" cy="-.9" fill="#f8fbff" stroke-width=".8"/>
+      <ellipse rx="4.15" ry="3.9" cy="-.9" fill="#205bfa" stroke="none"/>
+      <path d="M-3.3.1Q-.2 2.1 3.4.1C2.4 3.7-2.4 3.7-3.3.1" fill="#8ab2ff" stroke="none"/>
+    </g>
+    <g id="tube">
+      <path d="M59-10H442V10H59Z" fill="url(#metal)" stroke-width="1.2"/>
+      <path d="M64-7.9H441M64 6H441" stroke="#7faaff" stroke-width=".65"/>
+      <path d="M64 8.3H441" opacity=".55" stroke-width=".6"/>
+      <path d="M72-10C68-7 68 7 72 10M76-10C72-7 72 7 76 10M429-10C425-7 425 7 429 10M432-10C428-7 428 7 432 10" stroke-width=".8"/>
+      <path d="M82-10C78-7 78 7 82 10M423-10C419-7 419 7 423 10" stroke-width=".6" stroke="#82a8ff"/>
+      <path d="M66-9.5 73-9.5C69-7 69 7 73 9.5H66Z" fill="#205bfa" opacity=".18" stroke="none"/>
+      <ellipse cx="442" rx="3.2" ry="10" fill="#eaf2ff" stroke-width="1.15"/>
+      <ellipse cx="442.4" rx="1.95" ry="8.25" fill="#3773f5" stroke="none"/>
+      <path d="M442.3-7.3Q440 0 442.3 7.3" stroke="#8db5ff" stroke-width=".75"/>
+      <use xlink:href="#tonehole" transform="translate(212 0) scale(.82)"/>
+      <use xlink:href="#tonehole" transform="translate(244 0)"/>
+      <use xlink:href="#tonehole" transform="translate(276 0) scale(.87)"/>
+      <use xlink:href="#tonehole" transform="translate(312 0) scale(1.08)"/>
+      <use xlink:href="#tonehole" transform="translate(338 0) scale(.81)"/>
+      <use xlink:href="#tonehole" transform="translate(376 0) scale(.91)"/>
+      <!-- Molded mouthpiece, air channel, window and labium. -->
+      <path d="M0-6.6Q0-8 2-8C15-8 20-12.8 33-12.8H64Q69-12.8 69 0T64 12.8H33C20 12.8 15 8 2 8Q0 8 0 6.6Z" fill="url(#head)" stroke-width="1.25"/>
+      <path d="M.6-5.3Q18-5.3 31-8.2H54M.6 4.8Q18 4.8 31 7.7H53" stroke-width=".8"/>
+      <path d="M2-3.5H32V2.2H2Z" stroke-dasharray="1.3 2.2" stroke-width=".65" fill="#e7f3ff"/>
+      <path d="M3-5.4V4.8" stroke-width="1.7"/>
+      <path d="M30-7.9H50L54-6V4.8L50 7.2H30Z" fill="#deeaff" stroke-width=".8"/>
+      <path d="M32-6H42V4.8H32Z" fill="#205bfa"/>
+      <path d="M42-6H51L54-4V3L51 4.8H42Z" fill="url(#metal)" stroke-width=".75"/>
+      <path d="M44-4.5V3.4M32-4.8V3.3" stroke="#82abff" stroke-width=".8"/>
+      <path d="M26 8.5H56V11.8H33Z" fill="url(#engraving)" stroke="none"/>
+      <path d="M58-12.8C53-10 53 10 58 12.8H64C59 10 59-10 64-12.8Z" fill="url(#metal)" stroke-width=".9"/>
+      <path d="M60-12.5C55-10 55 10 60 12.5M66-12.2C62-9 62 9 66 12.2" stroke-width=".7"/>
+    </g>
+    <path id="register" d="M-3 0H3M0-3V3"/>
+  </defs>
+  <g transform="translate(18 78) rotate(-7)">
+    <g stroke="#81aaff" stroke-width=".75">
+      <path d="M0-20V18M0 23V30M45 38V82M442-20V80M437.5 44V82" stroke-dasharray="4 3"/>
+      <path d="M-11 0H-4M449 0H468M31 62H41M445 62H461"/>
+      <path d="M0 29H442M0 24V34M442 24V34"/>
+      <path d="M0 29 6 27.4V30.6ZM442 29 436 27.4V30.6Z" fill="#81aaff"/>
+      <path d="M42 16V33M212 14V33M244 14V33M276 14V33M312 14V33M338 14V33M376 14V33" stroke-dasharray="1.5 2.8"/>
+      <path d="M42 26V32M212 26V32M244 26V32M276 26V32M312 26V32M338 26V32M376 26V32"/>
+      <use xlink:href="#register" x="0" y="-17"/>
+      <use xlink:href="#register" x="442" y="-17"/>
+      <use xlink:href="#register" x="45" y="80"/>
+      <use xlink:href="#register" x="437.5" y="80"/>
+    </g>
+    <use xlink:href="#tube"/>
+    <use xlink:href="#tube" transform="translate(45 62) scale(.888)"/>
+    <g stroke-width="1.75">
+      <path d="M487-5C482-10 476-7 476 0S482 10 487 5"/>
+      <path d="M469 55H473C482 55 482 69 473 69H469Z"/>
+    </g>
+  </g>
+</svg>

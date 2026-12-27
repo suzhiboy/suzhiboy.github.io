@@ -1,55 +1,212 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Victor Zhang — Embedded Systems & AI Tools</title>
-<meta name="description" content="Victor Zhang builds embedded systems with STM32 and ESP32, works on navigation and radar in the lab, and ships small AI tools like ReadmeZoom.">
-<style>
-  :root { color-scheme: light dark; }
-  * { box-sizing: border-box; }
-  body { margin: 0; padding: 3rem 1.25rem; font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.65; background: #fafaf8; color: #1c1c1a; }
-  @media (prefers-color-scheme: dark) { body { background: #141412; color: #eceae4; } .card { background: #1e1e1b !important; border-color: #33322d !important; } a { color: #8ec5ff; } .muted { color: #a8a49a !important; } }
-  main { max-width: 640px; margin: 0 auto; }
-  h1 { font-size: 2rem; margin: 0 0 .25rem; letter-spacing: -.02em; }
-  .tagline { font-size: 1.05rem; margin: 0 0 1.5rem; }
-  .muted { color: #6b675e; }
-  h2 { font-size: 1.05rem; margin: 2rem 0 .6rem; text-transform: uppercase; letter-spacing: .08em; }
-  .card { background: #fff; border: 1px solid #e6e2d8; border-radius: 12px; padding: 1rem 1.15rem; margin-bottom: .8rem; }
-  .card h3 { margin: 0 0 .3rem; font-size: 1.05rem; }
-  .card p { margin: 0; }
-  a { color: #0b5cad; text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  ul.links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; }
-  footer { margin-top: 3rem; font-size: .9rem; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Victor Zhang — Embedded Systems &amp; AI Tools</title>
+  <meta name="description" content="I write firmware for STM32 and ESP32, work on navigation and radar in the lab, and build tools like SimLab and ReadmeZoom.">
+  <link rel="icon" type="image/svg+xml" href="./assets/vz.svg">
+  <link rel="canonical" href="https://suzhiboy.loc.cc/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Victor Zhang — Embedded Systems &amp; AI Tools">
+  <meta property="og:description" content="Embedded systems, navigation and radar. Explore SimLab and ReadmeZoom.">
+  <meta property="og:image" content="https://suzhiboy.loc.cc/assets/cover.png">
+  <meta property="og:image:alt" content="Victor Zhang, embedded systems and AI tools, against a blue point-cloud landscape.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    const root = document.documentElement;
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+    let preference;
+    try { preference = localStorage.getItem('vz.theme'); } catch {}
+    root.dataset.theme = preference || (systemTheme.matches ? 'dark' : 'light');
+  </script>
+  <link rel="stylesheet" href="./assets/font.css">
+  <link rel="stylesheet" href="./site.css">
+
+  <script src="./site.js" defer></script>
 </head>
-<body>
-<main>
-  <h1>Victor Zhang</h1>
-  <p class="tagline">Embedded systems engineer in the making — STM32 / ESP32, navigation &amp; radar in the lab, and small AI tools on the side.</p>
-  <p class="muted">你好，我是 Victor，主攻嵌入式系统，也在做一些 AI 小工具。</p>
-  <h2>What I do</h2>
-  <div class="card">
-    <h3>Embedded systems</h3>
-    <p>Firmware and hardware bring-up with STM32 and ESP32. In the lab I work on navigation and radar related systems — the part where embedded meets signal processing.</p>
-  </div>
-  <div class="card">
-    <h3>AI tools</h3>
-    <p>I build and ship small tools with AI assistance, then write about what actually worked.</p>
-  </div>
-  <h2>Projects</h2>
-  <div class="card">
-    <h3><a href="https://suzhiboy.github.io/readmezoom/">ReadmeZoom</a></h3>
-    <p>Turn screenshots into animated tours for your GitHub README. Local OCR suggests focus points, you edit the captions, and export as GIF, MP4 or SVG. <a href="https://github.com/suzhiboy/readmezoom">Source on GitHub</a>.</p>
-  </div>
-  <h2>Elsewhere</h2>
-  <ul class="links">
-    <li><a href="https://github.com/suzhiboy">GitHub</a></li>
-    <li><a href="https://x.com/suzhiboy9">X / Twitter</a></li>
-  </ul>
-  <p class="muted" style="margin-top:2rem">Off the keyboard: tin whistle player (C and high-D), still chasing that alto whistle.</p>
-  <footer class="muted">suzhiboy.loc.cc · Built with GitHub Pages</footer>
-</main>
+<body id="home">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="gh" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.45 11.45 0 0 0-3.62 22.31c.57.1.78-.25.78-.55v-2.14c-3.18.69-3.85-1.36-3.85-1.36-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.53-2.54-.29-5.21-1.27-5.21-5.66 0-1.25.44-2.27 1.18-3.07-.12-.29-.51-1.45.11-3.03 0 0 .96-.3 3.15 1.18a10.99 10.99 0 0 1 5.74 0c2.18-1.48 3.14-1.18 3.14-1.18.63 1.58.24 2.74.12 3.03.74.8 1.18 1.82 1.18 3.07 0 4.4-2.68 5.37-5.23 5.65.41.36.78 1.05.78 2.12v3.15c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M18.9 2H22l-7.61 8.71L23.34 22h-6.99l-5.47-7.13L4.64 22H1.5l7.93-9.06L.85 2h7.16l4.95 6.55Zm-1.1 18.05h1.73L7.06 3.84H5.2Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 1v2.6M12 20.4V23M1 12h2.6m16.8 0H23M4.3 4.3l1.8 1.8m11.8 11.8 1.8 1.8m-15.4 0 1.8-1.8M17.9 6.1l1.8-1.8"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14.1A9.2 9.2 0 0 1 9.9 3.2a9.2 9.2 0 1 0 10.9 10.9Z"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+  <a class="skip" href="#intro" data-zh="跳到正文">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#home" aria-label="Victor Zhang"><img src="./assets/vz.svg" width="54" height="36" alt="VZ"></a>
+      <nav id="nav" aria-label="Main" data-label="主导航">
+        <a href="#home" data-zh="首页">Home</a>
+        <a href="#focus" data-zh="研究方向">What I do</a>
+        <a href="#projects" data-zh="项目">Projects</a>
+        <a href="#about" data-zh="关于我">About</a>
+        <i class="indicator" aria-hidden="true"></i>
+      </nav>
+      <div class="utilities enhance">
+        <button id="language" aria-label="切换到中文" data-label="EN, switch to English">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4" ry="9.3"/><path d="M3 12h18"/></svg>
+          <span data-zh="EN" lang="zh-Hans">中文</span>
+        </button>
+        <button id="theme" class="icon-btn" aria-label="Dark mode" data-label="深色模式" aria-pressed="false">
+          <svg class="icon moon" aria-hidden="true"><use href="#moon"/></svg>
+          <svg class="icon sun" aria-hidden="true"><use href="#sun"/></svg>
+        </button>
+        <button id="menu" class="icon-btn" aria-controls="nav" aria-expanded="false" aria-label="Navigation menu" data-label="导航菜单"><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="intro">
+    <section class="hero" aria-labelledby="name">
+      <div class="landscape" aria-hidden="true">
+        <div class="scene">
+          <picture>
+            <source media="(max-width: 650px)" srcset="./assets/terrain-1440.webp">
+            <img class="terrain" src="./assets/terrain.webp" width="2880" height="1240" alt="" fetchpriority="high">
+          </picture>
+          <svg class="network" viewBox="0 0 1440 620" fill="none" preserveAspectRatio="none">
+            <defs>
+              <g id="node">
+                <circle class="halo" r="18" fill="currentColor" opacity=".11"/>
+                <circle class="pulse" r="12" stroke="currentColor" opacity=".45"/>
+                <circle r="6" stroke="white" stroke-width="2" fill="currentColor"/>
+              </g>
+              <path id="route" d="M547 544 Q702 280 816 271 Q874 55 1070 82 Q1257 27 1316 238 Q1396 114 1580 177" pathLength="1000"/>
+              <path id="cross" d="M-5 0h10M0-5V5" stroke="currentColor" stroke-width="1"/>
+              <linearGradient id="fade"><stop offset=".40" stop-color="white" stop-opacity="0"/><stop offset=".55" stop-color="white"/></linearGradient>
+              <mask id="trail"><rect width="1440" height="620" fill="url(#fade)"/></mask>
+            </defs>
+            <g opacity=".42"><use href="#cross" x="682" y="109"/><use href="#cross" x="916" y="38"/><use href="#cross" x="1356" y="61"/><use href="#cross" x="974" y="530"/></g>
+            <g stroke="currentColor" mask="url(#trail)" stroke-linecap="round">
+              <use href="#route" stroke-dasharray="3 5" stroke-width="1.3" opacity=".65"/>
+              <use href="#route" class="beam" stroke-dasharray="35 965" stroke-width="2.2"/>
+              <use href="#route" class="beam head" stroke-dasharray=".1 999.9" stroke-width="7"/>
+            </g>
+            <use href="#node" x="816" y="271"/>
+            <g transform="translate(1070 82)">
+              <circle r="33" opacity=".23" stroke="currentColor"/>
+              <circle r="49" opacity=".13" stroke="currentColor"/>
+              <use href="#node" transform="scale(1.2)"/>
+            </g>
+            <use href="#node" x="1316" y="238"/>
+          </svg>
+        </div>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <p class="greeting">
+            <svg viewBox="0 0 52 24" aria-hidden="true"><path d="M1 12h8c4 0 4-9 8-9s4 18 8 18 4-14 8-14 3 9 7 9c3 0 3-4 6-4h5"/></svg>
+            <span data-zh="你好，我是">Hi, I’m</span>
+          </p>
+          <h1 id="name" class="name">Victor Zhang<span>.</span></h1>
+          <p class="lead" data-zh="我主攻嵌入式系统，在实验室研究导航和雷达，闲时也做一些 AI 小工具。">Embedded systems engineer in the making. I work on navigation and radar in the lab and build small AI tools on the side.</p>
+          <div class="actions">
+            <a class="primary" href="#projects"><span data-zh="查看项目">View projects</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="social" href="https://github.com/suzhiboy" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#gh"/></svg></a>
+            <a class="social" href="https://x.com/suzhiboy9" aria-label="X / Twitter" title="X / Twitter"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></a>
+          </div>
+        </div>
+        <button class="playback enhance" aria-label="Signal simulation, pause">
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path class="pause" d="M7 5v10m6-10v10"/><path class="play" d="M6 4l9 6-9 6Z"/></svg>
+          <span data-zh="信号模拟">Signal simulation</span>
+          <span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="wrap focus block" id="focus" aria-labelledby="what">
+      <h2 id="what" data-zh="研究方向">What I do</h2>
+      <div class="fields">
+        <section>
+          <svg aria-hidden="true" viewBox="0 0 48 48" class="drawing">
+            <rect x="9" y="9" width="30" height="30" rx="4" class="tint"/><rect x="16" y="16" width="16" height="16" rx="1.8"/>
+            <path d="M15 4v5m6-5v5m6-5v5m6-5v5M15 39v5m6-5v5m6-5v5m6-5v5M4 15h5m-5 6h5m-5 6h5m-5 6h5m30-18h5m-5 6h5m-5 6h5m-5 6h5M20 20h1"/>
+          </svg>
+          <h3 data-zh="嵌入式系统">Embedded systems</h3>
+          <p data-zh="我给 STM32 和 ESP32 写固件，调试新板子，让外设和代码一起跑起来。">I write firmware for STM32 and ESP32 boards and bring up new hardware, one peripheral at a time.</p>
+        </section>
+        <section>
+          <svg aria-hidden="true" viewBox="0 0 48 48" class="drawing radar">
+            <circle cx="24" cy="24" r="19"/><path class="tint" d="M24 24V5a19 19 0 0 1 15.5 8Z" stroke="none"/>
+            <circle cx="24" cy="24" r="12.6" stroke-dasharray="49 12 20"/><circle cx="24" cy="24" r="6" stroke-dasharray="17 10 10"/>
+            <path d="M24 24 41 11M24 3v4m0 34v4M3 24h4m34 0h4"/><circle cx="24" cy="24" r="1.9" fill="currentColor"/><circle cx="15.4" cy="15.1" r="2.2" fill="currentColor" stroke="none"/>
+          </svg>
+          <h3 data-zh="导航与雷达">Navigation &amp; radar</h3>
+          <p data-zh="在实验室里，我把信号处理用在嵌入式系统上，研究如何从信号中获取位置与距离信息。">In the lab, I work on embedded signal processing for navigation and radar, where timing tells us about position and distance.</p>
+        </section>
+        <section>
+          <svg aria-hidden="true" viewBox="0 0 48 48" class="drawing">
+            <rect x="4" y="9" width="40" height="31" rx="4" class="tint"/><path d="M4 17h40M10 13h.2m4.3 0h.2M12 23l5 5-5 5m10 0h8"/>
+          </svg>
+          <h3 data-zh="AI 工具">AI tools</h3>
+          <p data-zh="我用 AI 辅助开发小工具，把它们发布出来，也记录哪些方法真的管用。">I use AI to build small tools, release them, and write about what actually worked.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="wrap block projects" id="projects" aria-labelledby="selected">
+      <div class="row">
+        <h2 id="selected" data-zh="精选项目">Selected projects</h2>
+        <a class="text-link" href="https://github.com/suzhiboy?tab=repositories"><span data-zh="全部仓库">All repositories</span><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+      </div>
+      <div class="project-list">
+        <article>
+          <a href="./assets/simlab.png" class="preview sim" aria-label="View tour of SimLab" data-label="查看导览，SimLab" data-project="simlab">
+            <img src="./assets/simlab.png" alt="SimLab showing an STM32 board, pin traces and serial output" data-alt="SimLab 的 STM32 板、引脚波形与串口输出" width="1600" height="1000" loading="lazy">
+            <span class="tour-link"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg><span data-zh="查看导览">View tour</span></span>
+          </a>
+          <h3><a href="https://github.com/suzhiboy/Simlab">SimLab</a></h3>
+          <p data-zh="在 Windows 上搭一块虚拟面包板，运行 STM32F103 的 C 程序。把断点和引脚波形对照起来，就能找出信号在哪里中断。">Wire a virtual breadboard and run STM32F103 firmware on Windows. Compare C breakpoints with pin traces to find where a signal drops out.</p>
+          <div class="links">
+            <a class="text-link" href="https://github.com/suzhiboy/Simlab"><svg class="icon" aria-hidden="true"><use href="#gh"/></svg><span data-zh="查看源码">Source code</span></a>
+            <a class="text-link" href="https://github.com/suzhiboy/Simlab/releases/latest"><span data-zh="最新版本">Latest release</span><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+          </div>
+        </article>
+        <article>
+          <a href="./assets/readmezoom.png" class="preview zoom" aria-label="View tour of ReadmeZoom" data-label="查看导览，ReadmeZoom" data-project="readmezoom">
+            <img src="./assets/readmezoom.png" alt="ReadmeZoom suggesting focus points in a terminal screenshot" data-alt="ReadmeZoom 在终端截图中标出建议放大的区域" width="1280" height="850" loading="lazy">
+            <span class="tour-link"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg><span data-zh="查看导览">View tour</span></span>
+          </a>
+          <h3><a href="https://suzhiboy.github.io/readmezoom/">ReadmeZoom</a></h3>
+          <p data-zh="把截图做成 GitHub README 里的演示动画。本地 OCR 会建议放大区域，你可以调整焦点、编辑字幕，再导出 GIF、MP4 或 SVG。">Turn screenshots into animated tours for your GitHub README. Local OCR suggests focus points. Edit the captions, then export a GIF, MP4 or SVG.</p>
+          <div class="links">
+            <a class="text-link" href="https://github.com/suzhiboy/readmezoom"><svg class="icon" aria-hidden="true"><use href="#gh"/></svg><span data-zh="查看源码">Source code</span></a>
+            <a class="text-link" href="https://suzhiboy.github.io/readmezoom/"><span data-zh="在线体验">Try it online</span><svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="wrap block about" id="about" aria-labelledby="keyboard">
+      <div>
+        <h2 id="keyboard" data-zh="合上电脑以后">Off the keyboard</h2>
+        <p data-zh="我吹 C 调和高音 D 调的锡笛，也一直想找一支合适的中音锡笛。">I play tin whistle in C and high D. I’m still on the lookout for an alto whistle.</p>
+      </div>
+      <img src="./assets/whistles.svg" alt="" width="520" height="158" loading="lazy">
+    </section>
+    <section class="wrap elsewhere" aria-labelledby="elsewhere">
+      <h2 id="elsewhere" data-zh="在这里找到我">Elsewhere</h2>
+      <div class="links">
+        <a href="https://github.com/suzhiboy" class="text-link"><svg class="icon" aria-hidden="true"><use href="#gh"/></svg>GitHub<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+        <a href="https://x.com/suzhiboy9" class="text-link"><svg class="icon" aria-hidden="true"><use href="#x"/></svg>@suzhiboy9<svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap row">
+    <div><span>suzhiboy.loc.cc</span> <span data-zh="由 GitHub Pages 托管">Built with GitHub Pages</span></div>
+    <a href="#home" class="text-link"><span data-zh="回到顶部">Back to top</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="caption">
+    <div class="row">
+      <h2 id="caption"></h2>
+      <button class="icon-btn" autofocus aria-label="Close" data-label="关闭"><svg aria-hidden="true" class="icon"><use href="#close"/></svg></button>
+    </div>
+    <div class="viewport"><img alt=""></div>
+    <div class="steps" role="group" aria-label="Tour steps" data-label="导览步骤"></div>
+    <p id="explanation" aria-live="polite"></p>
+  </dialog>
 </body>
 </html>
