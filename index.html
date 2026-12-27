@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Victor Zhang — Embedded Systems &amp; AI Tools</title>
+  <title>Jerry Zhang — Embedded Systems &amp; AI Tools</title>
   <meta name="description" content="I write firmware for STM32 and ESP32, work on navigation and radar in the lab, and build tools like SimLab and ReadmeZoom.">
-  <link rel="icon" type="image/svg+xml" href="./assets/vz.svg">
+  <link rel="icon" type="image/svg+xml" href="./assets/jerry.svg">
   <link rel="canonical" href="https://suzhiboy.loc.cc/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Victor Zhang — Embedded Systems &amp; AI Tools">
+  <meta property="og:title" content="Jerry Zhang — Embedded Systems &amp; AI Tools">
   <meta property="og:description" content="Embedded systems, navigation and radar. Explore SimLab and ReadmeZoom.">
   <meta property="og:image" content="https://suzhiboy.loc.cc/assets/cover.png">
-  <meta property="og:image:alt" content="Victor Zhang, embedded systems and AI tools, against a blue point-cloud landscape.">
+  <meta property="og:image:alt" content="Jerry Zhang, embedded systems and AI tools, against a blue point-cloud landscape.">
   <meta name="twitter:card" content="summary_large_image">
   <script>
     const root = document.documentElement;
     const systemTheme = matchMedia('(prefers-color-scheme: dark)');
     let preference;
-    try { preference = localStorage.getItem('vz.theme'); } catch {}
+    try { preference = localStorage.getItem('jerry.theme'); } catch {}
     root.dataset.theme = preference || (systemTheme.matches ? 'dark' : 'light');
   </script>
   <link rel="stylesheet" href="./assets/font.css">
@@ -37,9 +37,9 @@
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   </svg>
   <a class="skip" href="#intro" data-zh="跳到正文">Skip to content</a>
-  <header>
+  <header class="glass">
     <div class="wrap bar">
-      <a class="brand" href="#home" aria-label="Victor Zhang"><img src="./assets/vz.svg" width="54" height="36" alt="VZ"></a>
+      <a class="brand" href="#home" aria-label="Jerry Zhang"><img src="./assets/jerry.svg" width="54" height="36" alt="J"></a>
       <nav id="nav" aria-label="Main" data-label="主导航">
         <a href="#home" data-zh="首页">Home</a>
         <a href="#focus" data-zh="研究方向">What I do</a>
@@ -48,15 +48,15 @@
         <i class="indicator" aria-hidden="true"></i>
       </nav>
       <div class="utilities enhance">
-        <button id="language" aria-label="切换到中文" data-label="EN, switch to English">
+        <button id="language" class="glass" aria-label="切换到中文" data-label="EN, switch to English">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><ellipse cx="12" cy="12" rx="4" ry="9.3"/><path d="M3 12h18"/></svg>
           <span data-zh="EN" lang="zh-Hans">中文</span>
         </button>
-        <button id="theme" class="icon-btn" aria-label="Dark mode" data-label="深色模式" aria-pressed="false">
+        <button id="theme" class="icon-btn glass" aria-label="Dark mode" data-label="深色模式" aria-pressed="false">
           <svg class="icon moon" aria-hidden="true"><use href="#moon"/></svg>
           <svg class="icon sun" aria-hidden="true"><use href="#sun"/></svg>
         </button>
-        <button id="menu" class="icon-btn" aria-controls="nav" aria-expanded="false" aria-label="Navigation menu" data-label="导航菜单"><i></i><i></i></button>
+        <button id="menu" class="icon-btn glass" aria-controls="nav" aria-expanded="false" aria-label="Navigation menu" data-label="导航菜单"><i></i><i></i></button>
       </div>
     </div>
   </header>
@@ -102,12 +102,12 @@
             <svg viewBox="0 0 52 24" aria-hidden="true"><path d="M1 12h8c4 0 4-9 8-9s4 18 8 18 4-14 8-14 3 9 7 9c3 0 3-4 6-4h5"/></svg>
             <span data-zh="你好，我是">Hi, I’m</span>
           </p>
-          <h1 id="name" class="name">Victor Zhang<span>.</span></h1>
+          <h1 id="name" class="name">Jerry Zhang<span>.</span></h1>
           <p class="lead" data-zh="我主攻嵌入式系统，在实验室研究导航和雷达，闲时也做一些 AI 小工具。">Embedded systems engineer in the making. I work on navigation and radar in the lab and build small AI tools on the side.</p>
           <div class="actions">
-            <a class="primary" href="#projects"><span data-zh="查看项目">View projects</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="social" href="https://github.com/suzhiboy" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#gh"/></svg></a>
-            <a class="social" href="https://x.com/suzhiboy9" aria-label="X / Twitter" title="X / Twitter"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></a>
+            <a class="primary glass" href="#projects"><span data-zh="查看项目">View projects</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="social glass" href="https://github.com/suzhiboy" aria-label="GitHub" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#gh"/></svg></a>
+            <a class="social glass" href="https://x.com/suzhiboy9" aria-label="X / Twitter" title="X / Twitter"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></a>
           </div>
         </div>
         <button class="playback enhance" aria-label="Signal simulation, pause">
@@ -155,9 +155,9 @@
       </div>
       <div class="project-list">
         <article>
-          <a href="./assets/simlab.png" class="preview sim" aria-label="View tour of SimLab" data-label="查看导览，SimLab" data-project="simlab">
+          <a href="./assets/simlab.png" class="preview sim glass" aria-label="View tour of SimLab" data-label="查看导览，SimLab" data-project="simlab">
             <img src="./assets/simlab.png" alt="SimLab showing an STM32 board, pin traces and serial output" data-alt="SimLab 的 STM32 板、引脚波形与串口输出" width="1600" height="1000" loading="lazy">
-            <span class="tour-link"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg><span data-zh="查看导览">View tour</span></span>
+            <span class="tour-link glass"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg><span data-zh="查看导览">View tour</span></span>
           </a>
           <h3><a href="https://github.com/suzhiboy/Simlab">SimLab</a></h3>
           <p data-zh="在 Windows 上搭一块虚拟面包板，运行 STM32F103 的 C 程序。把断点和引脚波形对照起来，就能找出信号在哪里中断。">Wire a virtual breadboard and run STM32F103 firmware on Windows. Compare C breakpoints with pin traces to find where a signal drops out.</p>
@@ -167,9 +167,9 @@
           </div>
         </article>
         <article>
-          <a href="./assets/readmezoom.png" class="preview zoom" aria-label="View tour of ReadmeZoom" data-label="查看导览，ReadmeZoom" data-project="readmezoom">
+          <a href="./assets/readmezoom.png" class="preview zoom glass" aria-label="View tour of ReadmeZoom" data-label="查看导览，ReadmeZoom" data-project="readmezoom">
             <img src="./assets/readmezoom.png" alt="ReadmeZoom suggesting focus points in a terminal screenshot" data-alt="ReadmeZoom 在终端截图中标出建议放大的区域" width="1280" height="850" loading="lazy">
-            <span class="tour-link"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg><span data-zh="查看导览">View tour</span></span>
+            <span class="tour-link glass"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg><span data-zh="查看导览">View tour</span></span>
           </a>
           <h3><a href="https://suzhiboy.github.io/readmezoom/">ReadmeZoom</a></h3>
           <p data-zh="把截图做成 GitHub README 里的演示动画。本地 OCR 会建议放大区域，你可以调整焦点、编辑字幕，再导出 GIF、MP4 或 SVG。">Turn screenshots into animated tours for your GitHub README. Local OCR suggests focus points. Edit the captions, then export a GIF, MP4 or SVG.</p>
@@ -199,7 +199,7 @@
     <div><span>suzhiboy.loc.cc</span> <span data-zh="由 GitHub Pages 托管">Built with GitHub Pages</span></div>
     <a href="#home" class="text-link"><span data-zh="回到顶部">Back to top</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
   </footer>
-  <dialog aria-labelledby="caption">
+  <dialog class="glass" aria-labelledby="caption">
     <div class="row">
       <h2 id="caption"></h2>
       <button class="icon-btn" autofocus aria-label="Close" data-label="关闭"><svg aria-hidden="true" class="icon"><use href="#close"/></svg></button>

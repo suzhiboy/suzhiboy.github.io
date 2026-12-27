@@ -17,7 +17,7 @@
   const mouse = matchMedia('(hover:hover) and (pointer:fine)');
 
   function save(key, value) {
-    try { localStorage.setItem('vz.' + key, value); } catch {}
+    try { localStorage.setItem('jerry.' + key, value); } catch {}
   }
   function setTheme(value) {
     root.dataset.theme = value;
@@ -139,7 +139,7 @@
   function translate(zh) {
     root.lang = zh ? 'zh-Hans' : 'en';
     language.querySelector('span').lang = zh ? 'en' : 'zh-Hans';
-    document.title = zh ? 'Victor Zhang — 嵌入式系统与 AI 工具' : title;
+    document.title = zh ? 'Jerry Zhang — 嵌入式系统与 AI 工具' : title;
     translations.forEach(([el, key, english, chinese]) => {
       el[key] = zh ? chinese : english;
     });
@@ -148,7 +148,7 @@
     scheduleUpdate();
   }
   let saved;
-  try { saved = localStorage.getItem('vz.lang'); } catch {}
+  try { saved = localStorage.getItem('jerry.lang'); } catch {}
   if (saved === 'zh-Hans') translate(true);
   language.addEventListener('click', () => {
     translate(!isChinese());
@@ -195,6 +195,7 @@
         steps.append(line);
       }
       const btn = document.createElement('button');
+      btn.className = 'glass';
       btn.textContent = step[3 + offset];
       btn.addEventListener('click', () => select(index));
       steps.append(btn);
@@ -237,6 +238,20 @@
     dot.style.top = e.clientY - bounds.top + 'px';
     e.currentTarget.append(dot);
     dot.addEventListener('animationend', () => dot.remove(), { once: true });
+  });
+
+  // Liquid-glass highlights follow a pointer without changing layout.
+  all('.glass').forEach(panel => {
+    panel.addEventListener('pointermove', event => {
+      if (!mouse.matches || motion.matches) return;
+      const bounds = panel.getBoundingClientRect();
+      panel.style.setProperty('--glass-x', ((event.clientX - bounds.left) / bounds.width * 100).toFixed(1) + '%');
+      panel.style.setProperty('--glass-y', ((event.clientY - bounds.top) / bounds.height * 100).toFixed(1) + '%');
+    });
+    panel.addEventListener('pointerleave', () => {
+      panel.style.removeProperty('--glass-x');
+      panel.style.removeProperty('--glass-y');
+    });
   });
   update();
 })();

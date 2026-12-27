@@ -1,4 +1,4 @@
-# Victor Zhang
+# Jerry Zhang
 
 [Personal homepage](https://suzhiboy.loc.cc/) for my work in embedded systems, navigation, radar and AI tools.
 
@@ -23,3 +23,6 @@ The terrain is a procedural illustration. The signal path is a visual simulation
 | --- | --- | --- |
 | SimLab | [English1600.png](https://github.com/suzhiboy/Simlab/blob/4b9a0fd15f6201c21f5b4709b749fb841d0fbe61/docs/English1600.png) | [GPL-2.0-only](assets/Simlab.LICENSE) |
 | ReadmeZoom | [ai-focus-suggestions.png](https://github.com/suzhiboy/readmezoom/blob/92fc25f13138aa174aac836b287c49ef2cb7f597/docs/assets/ai-focus-suggestions.png) | [MIT](assets/readmezoom.LICENSE) |
+## Liquid glass references
+
+The local glass layer is an original static HTML/CSS/JS implementation. Its material layers were informed by [Glasmio](https://github.com/NEORUAA/Glasmio), [MeiloX](https://github.com/MeiloX/MeiloX), and [HyperPods-X](https://github.com/YeFeng233/HyperPods-X). The page uses those projects as visual references only and does not bundle their Android or Kotlin code.
